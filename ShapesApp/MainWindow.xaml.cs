@@ -5,20 +5,13 @@ using System.Windows.Data;
 using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
-using ShapesApp.Factories;
+using ShapesApp.AbstractFactory;
 using ShapesApp.Shapes;
 
 namespace ShapesApp
 {
     public partial class MainWindow : Window
     {
-        private ShapeCreator _circleCreator = new CircleCreator();
-        private ShapeCreator _squareCreator = new SquareCreator();
-        private ShapeCreator _triangleCreator = new TriangleCreator();
-
         public MainWindow()
         {
             InitializeComponent();
@@ -31,14 +24,21 @@ namespace ShapesApp
             MainCanvas.Children.Clear();
 
             string selectedColor = ((ComboBoxItem)ColorComboBox.SelectedItem).Content.ToString();
-            Brush brush = Brushes.Red;
 
-            if (selectedColor == "Blue") brush = Brushes.Blue;
-            if (selectedColor == "Green") brush = Brushes.Green;
+            IShapeFactory factory = null;
 
-            IShape circle = _circleCreator.CreateShape(brush);
-            IShape square = _squareCreator.CreateShape(brush);
-            IShape triangle = _triangleCreator.CreateShape(brush);
+            if (selectedColor == "Red")
+                factory = new RedFactory();
+            else if (selectedColor == "Blue")
+                factory = new BlueFactory();
+            else if (selectedColor == "Green")
+                factory = new GreenFactory();
+
+            if (factory == null) return;
+
+            IShape circle = factory.CreateCircle();
+            IShape square = factory.CreateSquare();
+            IShape triangle = factory.CreateTriangle();
 
             circle.Draw(MainCanvas);
             square.Draw(MainCanvas);
