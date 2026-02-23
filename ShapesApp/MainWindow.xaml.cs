@@ -45,4 +45,3 @@ namespace ShapesApp
             triangle.Draw(MainCanvas);
         }
     }
-}
